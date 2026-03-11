@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+
+body{
+margin:0;
+font-family: 'Dancing Script', cursive;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(270deg,#ff758c,#ff7eb3,#ffd1dc,#ff8fa3);
+background-size:800% 800%;
+animation:bgmove 18s infinite linear;
+color:white;
+overflow:hidden;
+position:relative;
+}
+
+/* moving background */
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.text{
+text-align:center;
+z-index:10;
+}
+
+h1{
+font-size:70px;
+letter-spacing:4px;
+text-shadow:0 6px 20px rgba(0,0,0,0.25);
+position: relative;
+top: -10px;  /* move up by 40px */
+}
+
+h2{
+font-size:70px;
+letter-spacing:4px;
+margin-bottom:30px;
+text-shadow:0 6px 20px rgba(0,0,0,0.25);
+position: relative;
+}
+
+h1, h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size:70px;
+  letter-spacing:4px;
+  text-shadow:0 6px 20px rgba(0,0,0,0.25);
+  position: relative;
+  top: -10px;
+}
+
+button{
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff4d6d;
+color:white;
+}
+
+.photo{
+  object-fit:cover;
+  border:3px dashed white;
+  border-radius:20px;
+  position:absolute;
+  transition:0.5s;
+  cursor:pointer;
+  z-index:1; /* base z-index for photo */
+}
+
+.photo::after{
+  content: "❤";
+  position:absolute;
+  top:12px;
+  right:12px;
+  font-size:36px;
+  color:#ff4d6d;
+  text-shadow:0 2px 6px rgba(0,0,0,0.3);
+  z-index:10; /* higher than photo to appear in front */
+}
+
+/* fully separated positions and sizes */
+.p1{top:20px; left:20px; width:280px; height:280px; transform:rotate(-4deg);}
+.p2{top:20px; right:20px; width:260px; height:260px; transform:rotate(3deg);}
+.p3{top:320px; left:50px; width:300px; height:300px; transform:rotate(-3deg);}
+.p4{top:320px; right:60px; width:280px; height:280px; transform:rotate(2deg);}
+.p5{bottom:20px; left:60px; width:280px; height:280px; transform:rotate(-2deg);}
+.p6{bottom:20px; right:80px; width:260px; height:260px; transform:rotate(3deg);}
+.p7{bottom:300px; left:350px; width:300px; height:300px; transform:rotate(-3deg);}
+.p8{bottom:300px; right:350px; width:280px; height:280px; transform:rotate(2deg);}
+
+.photo:hover{
+  transform: scale(1.1) rotate(0deg); /* slightly bigger, straightens out */
+  z-index: 100; /* brings the hovered photo on top */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4); /* subtle shadow */
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+top:-50px;
+color:white;
+font-size:24px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+/* slow falling motion */
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0.6;
+}
+}
+
+/* different speeds */
+
+.h1{left:10%; animation-duration:10s;}
+.h2{left:20%; animation-duration:14s;}
+.h3{left:30%; animation-duration:12s;}
+.h4{left:40%; animation-duration:16s;}
+.h5{left:50%; animation-duration:13s;}
+.h6{left:60%; animation-duration:15s;}
+.h7{left:70%; animation-duration:11s;}
+.h8{left:80%; animation-duration:17s;}
+.h9{left:90%; animation-duration:12s;}
+
+</style>
+</head>
+
+<body>
+
+<!-- falling hearts -->
+
+<div class="heart h1">❤</div>
+<div class="heart h2">❤</div>
+<div class="heart h3">❤</div>
+<div class="heart h4">❤</div>
+<div class="heart h5">❤</div>
+<div class="heart h6">❤</div>
+<div class="heart h7">❤</div>
+<div class="heart h8">❤</div>
+<div class="heart h9">❤</div>
+
+<!-- photos -->
+
+<img src="p1.jpg" class="photo p1">
+<img src="p2.jpg" class="photo p2">
+<img src="p3.jpg" class="photo p3">
+<img src="p4.jpg" class="photo p4">
+<img src="p5.jpg" class="photo p5">
+<img src="p6.jpg" class="photo p6">
+<img src="p7.jpg" class="photo p7">
+<img src="p8.jpg" class="photo p8">
+
+<!-- center text -->
+
+<div class="text">
+<h1>Happy Anniversary!</h1>
+<h2>My Love!!!</h2>
+<a href="letters.html">
+<button>To florie gail</button>
+</a>
+</div>
+
+</body>
+</html>
